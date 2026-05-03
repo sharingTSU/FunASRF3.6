@@ -291,12 +291,12 @@ class SubtitleStreamer:
                 count += 1
         return count
 
-    def generate_and_stream(self, input_data, **kwargs) -> List[Dict[str, Any]]:
+    def generate_and_stream(self, input, **kwargs) -> List[Dict[str, Any]]:
         """
         执行识别并流式发送结果
 
         Args:
-            input_data: 输入音频数据
+            input: 输入音频数据（与 FunASR generate() 方法保持一致）
             **kwargs: 传递给 FunASR 的额外参数
 
         Returns:
@@ -306,7 +306,7 @@ class SubtitleStreamer:
             logger.error("FunASR 模型未初始化")
             return []
 
-        results = self.funasr_model.generate(input=input_data, **kwargs)
+        results = self.funasr_model.generate(input=input, **kwargs)
         self.process_results(results)
         return results
 
